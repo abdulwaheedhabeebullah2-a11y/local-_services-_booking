@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickServe | Local Service Booking</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .service-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .provider {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .provider-info h3 { margin: 0; font-size: 1.1rem; }
+        .provider-info p { margin: 5px 0 0; color: #64748b; font-size: 0.9rem; }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #booking-section, #confirmation-section {
+            display: none;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-slot {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .time-slot:hover, .time-slot.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: var(--success);
+            text-align: center;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>QuickServe</h1>
+        <p>Find trusted local pros in seconds.</p>
+    </header>
+
+    <div id="service-section" class="card">
+        <h2>Available Providers</h2>
+        <div class="service-list">
+            <div class="provider">
+                <div class="provider-info">
+                    <h3>James (Professional Cleaner)</h3>
+                    <p>⭐ 4.9 (120 reviews)</p>
+                </div>
+                <button onclick="showBooking('James')">Book</button>
+            </div>
+            <div class="provider">
+                <div class="provider-info">
+                    <h3>Sarah (Barber/Stylist)</h3>
+                    <p>⭐ 4.8 (85 reviews)</p>
+                </div>
+                <button onclick="showBooking('Sarah')">Book</button>
+            </div>
+            <div class="provider">
+                <div class="provider-info">
+                    <h3>Mike (Electrician)</h3>
+                    <p>⭐ 5.0 (42 reviews)</p>
+                </div>
+                <button onclick="showBooking('Mike')">Book</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="booking-section" class="card">
+        <button onclick="showServices()" style="background: #64748b; margin-bottom: 10px;">← Back</button>
+        <h2>Book <span id="provider-name"></span></h2>
+        <p>Select an available time slot:</p>
+        <div class="time-grid">
+            <div class="time-slot" onclick="selectTime(this)">09:00 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">11:30 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">02:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">04:30 PM</div>
+        </div>
+        <button onclick="confirmBooking()" style="width: 100%; padding: 15px; margin-top: 10px;">Confirm Appointment</button>
+    </div>
+
+    <div id="confirmation-section" class="card" style="text-align: center;">
+        <span class="success-icon">✔</span>
+        <h2>Booking Confirmed!</h2>
+        <p id="summary-text"></p>
+        <button onclick="showServices()" style="background: var(--dark);">Done</button>
+    </div>
+</div>
+
+<script>
+    let selectedProvider = "";
+    let selectedTimeSlot = "";
+
+    function showBooking(name) {
+        selectedProvider = name;
+        document.getElementById('provider-name').innerText = name;
+        document.getElementById('service-section').style.display = 'none';
+        document.getElementById('booking-section').style.display = 'block';
+    }
+
+    function showServices() {
+        document.getElementById('service-section').style.display = 'block';
+        document.getElementById('booking-section').style.display = 'none';
+        document.getElementById('confirmation-section').style.display = 'none';
+    }
+
+    function selectTime(element) {
+        document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+        selectedTimeSlot = element.innerText;
+    }
+
+    function confirmBooking() {
+        if(!selectedTimeSlot) {
+            alert("Please select a time slot first!");
+            return;
+        }
+        document.getElementById('booking-section').style.display = 'none';
+        document.getElementById('confirmation-section').style.display = 'block';
+        document.getElementById('summary-text').innerText = `You have successfully booked ${selectedProvider} for ${selectedTimeSlot} tomorrow.`;
+    }
+</script>
+
+</body>
+</html>
